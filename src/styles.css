@@ -2,7 +2,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#EEF6F5,#0B1F1E);--ink:light-dark(#1F2A30,#E4F1F0);--mut:light-dark(#5F6F75,#9DB8B5);--t:#1BA8A6;--td:#138E8C;--tl:#E4F6F4;--amb:#F0B44C}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:1240px;margin:0 auto;padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:44px;align-items:start}
@@ -802,3 +802,15 @@ button.home-en{border:0;cursor:pointer;font:inherit;font-size:14px}
 .hc-en,.hc-en.unset{color:var(--td);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px #CFE9E6,0 4px 14px rgba(31,42,48,.05)}
 .hc-quick .q-soft{background:rgba(232,246,244,.85);color:#0F6F6E;box-shadow:inset 0 0 0 1px #CFE9E6}
 .hc-quick .q-soft::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1BA8A6;opacity:.55;margin-right:8px;vertical-align:middle}
+
+/* iPhone 16 frame (393 x 852 pt screen), matching the other portfolio prototypes */
+.wrap{grid-template-columns:415px minmax(0,1fr)}
+.phone{width:415px;max-width:none;border-radius:66px;padding:11px;background:linear-gradient(145deg,#4A5070 0%,#1A1D30 38%,#0D0F1C 100%);box-shadow:0 0 0 1.5px rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.08),0 60px 100px -40px rgba(19,60,60,.55);overflow:visible}
+.phone .scr{width:393px;height:852px;max-height:none;min-height:0;border-radius:55px;overflow:hidden;overflow:clip}
+.phone .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:60;pointer-events:none}
+.phone .sb{height:47px;align-items:center;padding:4px 34px 0 46px;font-size:16px;flex:none}
+.phone .sbi{display:flex;gap:6px;align-items:center}.phone .sbi svg{fill:currentColor}
+@media (max-height:930px) and (min-width:861px){.phone{zoom:.9}}
+@media (max-height:840px) and (min-width:861px){.phone{zoom:.8}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+@media (max-width:480px){.wrap{padding:0 0 32px}.phone{width:100%;border-radius:0;padding:0;background:none;box-shadow:none}.phone .scr{width:100%;height:100dvh;border-radius:0}.phone .isl{display:none}}
